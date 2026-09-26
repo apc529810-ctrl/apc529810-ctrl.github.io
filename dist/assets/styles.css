@@ -423,22 +423,24 @@ h3 { margin-bottom: 12px; font-size: 1.38rem; font-weight: 670; }
 .project-card .card-index { margin-bottom: 46px; }
 
 .projects-hero { padding-bottom: 96px; }
-.video-showcase { padding: 96px 0 120px; overflow: hidden; color: var(--white); background: #0d1014; }
-.video-showcase-head { margin-bottom: 54px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.45fr); align-items: end; gap: 56px; }
-.video-showcase-head .eyebrow { color: #83b4ff; }
-.video-showcase-head h2 { max-width: 760px; margin-bottom: 0; }
-.video-showcase-head > p { max-width: 380px; margin: 0 0 6px auto; color: rgba(255,255,255,0.53); font-size: 15px; }
+.projects-hero h1 { max-width: 900px; font-size: clamp(3rem, 5vw, 5rem); }
+.projects-hero .lede { max-width: 700px; }
+.video-showcase { padding: 96px 0 120px; overflow: hidden; color: var(--ink); background: var(--white); border-top: 1px solid var(--line); }
+.video-showcase-head { margin-bottom: 54px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.42fr); align-items: start; gap: 64px; }
+.video-showcase-head .eyebrow { color: var(--blue); }
+.video-showcase-head h2 { max-width: 660px; margin-bottom: 0; font-size: clamp(2rem, 3.5vw, 3.7rem); line-height: 1.08; }
+.video-showcase-head > p { max-width: 360px; margin: 34px 0 0 auto; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .video-marquee { position: relative; width: 100%; overflow: hidden; }
 .video-marquee::before,
 .video-marquee::after { position: absolute; top: 0; bottom: 0; z-index: 2; width: max(30px, calc((100vw - var(--max)) / 2)); content: ""; pointer-events: none; }
-.video-marquee::before { left: 0; background: linear-gradient(90deg, #0d1014, transparent); }
-.video-marquee::after { right: 0; background: linear-gradient(-90deg, #0d1014, transparent); }
+.video-marquee::before { left: 0; background: linear-gradient(90deg, var(--white), transparent); }
+.video-marquee::after { right: 0; background: linear-gradient(-90deg, var(--white), transparent); }
 .video-track { width: max-content; padding-left: max(20px, calc((100vw - var(--max)) / 2)); display: flex; gap: 16px; animation: videoFlow 72s linear infinite; will-change: transform; }
 .video-marquee:hover .video-track,
 .video-marquee:focus-within .video-track { animation-play-state: paused; }
 .video-set { display: flex; gap: 16px; }
 .video-card { width: clamp(300px, 31vw, 430px); flex: 0 0 auto; }
-.video-card a { display: block; color: var(--white); }
+.video-card a { display: block; color: var(--ink); }
 .video-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #171b22; border-radius: 16px; }
 .video-thumb::after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.28)); transition: background 220ms ease; }
 .video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(.2,.7,.2,1), filter 220ms ease; }
@@ -447,8 +449,8 @@ h3 { margin-bottom: 12px; font-size: 1.38rem; font-weight: 670; }
 .video-card a:hover .video-thumb::after { background: linear-gradient(180deg, rgba(22,105,224,0.05), rgba(0,0,0,0.36)); }
 .video-card a:hover .video-play { transform: scale(1.08); background: var(--white); }
 .video-card a:focus-visible { outline: 2px solid #78aefa; outline-offset: 6px; border-radius: 14px; }
-.video-meta { margin-top: 18px; padding-top: 13px; display: flex; justify-content: space-between; gap: 20px; color: rgba(255,255,255,0.42); border-top: 1px solid rgba(255,255,255,0.16); font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-.video-card h3 { max-width: 390px; margin: 12px 0 0; color: rgba(255,255,255,0.9); font-size: 17px; line-height: 1.48; letter-spacing: -0.018em; }
+.video-meta { margin-top: 18px; padding-top: 13px; display: flex; justify-content: space-between; gap: 20px; color: var(--soft); border-top: 1px solid var(--line); font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.video-card h3 { max-width: 380px; margin: 10px 0 0; color: #25282d; font-size: 15px; line-height: 1.58; letter-spacing: -0.012em; }
 
 @keyframes videoFlow {
   from { transform: translateX(0); }
