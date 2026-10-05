@@ -2,16 +2,35 @@ const menuButton = document.querySelector('.menu-button');
 const navLinks = document.querySelector('.nav-links');
 
 if (menuButton && navLinks) {
-  menuButton.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('is-open');
+  const setMenuState = (open) => {
+    navLinks.classList.toggle('is-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  };
+
+  menuButton.addEventListener('click', () => {
+    setMenuState(!navLinks.classList.contains('is-open'));
   });
 
   navLinks.addEventListener('click', (event) => {
     if (event.target.closest('a')) {
-      navLinks.classList.remove('is-open');
-      menuButton.setAttribute('aria-expanded', 'false');
+      setMenuState(false);
     }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
+      setMenuState(false);
+      menuButton.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.nav-shell')) setMenuState(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) setMenuState(false);
   });
 }
 
