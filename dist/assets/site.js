@@ -19,6 +19,10 @@ document.querySelectorAll('[data-year]').forEach((node) => {
   node.textContent = String(new Date().getFullYear());
 });
 
+document.querySelectorAll('[data-app-link][aria-disabled="true"]').forEach((link) => {
+  link.addEventListener('click', (event) => event.preventDefault());
+});
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reveals = document.querySelectorAll('.reveal');
 
