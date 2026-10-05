@@ -438,9 +438,9 @@ h3 { margin-bottom: 12px; font-size: 1.38rem; font-weight: 670; }
 .product-identity img { width: 58px; height: 58px; flex: 0 0 58px; border-radius: 15px; box-shadow: 0 12px 30px rgba(17,19,23,0.12); }
 .product-identity span { display: block; margin-bottom: 5px; color: var(--product-accent); font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
 .product-identity h3 { margin: 0; font-size: clamp(1.55rem, 2.4vw, 2.25rem); line-height: 1.1; letter-spacing: -0.045em; }
-.product-copy > p { margin: 24px 0 0; color: var(--muted); font-size: 15px; line-height: 1.72; }
+.product-copy > p { margin: 24px 0 0; color: #4d5661; font-size: 15px; line-height: 1.72; }
 .product-features { margin: 26px 0 28px; padding: 18px 0; display: flex; flex-wrap: wrap; gap: 8px; border-block: 1px solid var(--line); list-style: none; }
-.product-features li { padding: 7px 10px; color: #4e5967; background: rgba(255,255,255,0.68); border: 1px solid #dde1e7; border-radius: 99px; font-size: 10px; font-weight: 720; letter-spacing: 0.02em; }
+.product-features li { padding: 8px 11px; color: #3f4955; background: rgba(255,255,255,0.84); border: 1px solid #d7dce3; border-radius: 99px; font-size: 11px; font-weight: 740; letter-spacing: 0.015em; }
 .product-launch { width: fit-content; display: inline-flex; align-items: center; gap: 15px; color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; cursor: default; }
 .product-launch > span:last-child { width: 34px; height: 34px; display: grid; place-items: center; color: var(--product-accent); background: var(--white); border: 1px solid #d7dbe1; border-radius: 50%; transition: color 220ms ease, background 220ms ease, border-color 220ms ease, transform 220ms ease; }
 .product-story:hover .product-launch > span:last-child { color: var(--white); background: var(--product-accent); border-color: var(--product-accent); transform: translate(2px, -2px); }
@@ -468,8 +468,8 @@ h3 { margin-bottom: 12px; font-size: 1.38rem; font-weight: 670; }
 .meaning-popover strong { margin: 5px 0 7px; display: block; color: #173c30; font-size: 10px; }
 .reading-progress { height: 3px; margin-top: 22px; overflow: hidden; background: #e9eeeb; border-radius: 99px; }
 .reading-progress span { width: 68%; height: 100%; display: block; background: #20a877; }
-.product-visual-tutor { padding: 0; background: #edf8f4; }
-.tutor-preview-image { width: 100%; height: 100%; min-height: 410px; object-fit: cover; }
+.product-visual-tutor { min-height: 0; padding: 0; aspect-ratio: 1.82 / 1; background: #edf8f4; }
+.tutor-preview-image { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #fff; }
 .tutor-preview-panel { position: absolute; right: 24px; bottom: 24px; left: 24px; padding: 16px; display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 13px; background: rgba(255,255,255,0.9); border: 1px solid rgba(35,142,115,0.2); border-radius: 16px; box-shadow: 0 18px 40px rgba(13,55,45,0.14); backdrop-filter: blur(12px); }
 .tutor-preview-panel img { width: 38px; height: 38px; }
 .tutor-preview-panel small { display: block; color: #238e73; font-size: 8px; font-weight: 800; letter-spacing: 0.09em; }
@@ -613,6 +613,7 @@ h3 { margin-bottom: 12px; font-size: 1.38rem; font-weight: 670; }
   .product-story-reverse .product-copy, .product-story-reverse .product-visual { order: initial; }
   .product-copy { max-width: 620px; }
   .product-visual { min-height: 370px; }
+  .product-visual-tutor { min-height: 0; }
   .footer-main { grid-template-columns: 1fr; }
   .footer-links { justify-content: flex-start; }
 }
@@ -649,11 +650,12 @@ h3 { margin-bottom: 12px; font-size: 1.38rem; font-weight: 670; }
   .product-copy > p { margin-top: 20px; font-size: 14px; }
   .product-features { margin: 22px 0 24px; }
   .product-visual { min-height: 320px; padding: 18px; border-radius: 20px; }
+  .product-visual-tutor { min-height: 0; padding: 0; }
   .lingua-preview { min-height: 280px; grid-template-columns: 48px 1fr; }
   .lingua-preview aside { padding-inline: 8px; }
   .lingua-reading { padding: 22px 18px; }
   .meaning-popover { width: 88%; }
-  .tutor-preview-image { min-height: 320px; }
+  .tutor-preview-image { min-height: 0; }
   .tutor-preview-panel { right: 14px; bottom: 14px; left: 14px; grid-template-columns: 34px 1fr; }
   .tutor-preview-panel img { width: 32px; height: 32px; }
   .tutor-preview-panel > span { display: none; }
