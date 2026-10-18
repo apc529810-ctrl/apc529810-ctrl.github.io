@@ -767,8 +767,15 @@ html, body { max-width: 100%; overflow-x: clip; }
   .section-tight { padding: 54px 0; }
   .section-head { margin-bottom: 38px; }
   .eyebrow { margin-bottom: 16px; font-size: 10px; }
-  h1 { margin-bottom: 22px; font-size: clamp(2.45rem, 12vw, 3.75rem); }
-  h2 { font-size: clamp(1.9rem, 9vw, 3rem); }
+  h1 { margin-bottom: 22px; font-size: clamp(2.15rem, 9.8vw, 3rem); }
+  h2 { font-size: clamp(1.7rem, 7.8vw, 2.5rem); }
+  .hero h1,
+  .page-hero h1,
+  .projects-hero h1,
+  .contact-layout h1 {
+    font-size: clamp(2.15rem, 9.8vw, 3rem);
+    line-height: 1.03;
+  }
   h3 { font-size: 1.22rem; }
   .lede { font-size: 1rem; }
   .hero { padding: 54px 0 72px; }
@@ -790,7 +797,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   .mission-card { min-height: 250px; padding: 36px 22px 32px; }
   .language-item { grid-template-columns: 1fr; gap: 6px; }
   .timeline-item { padding: 0 0 62px 42px; }
-  .timeline-item h2 { font-size: clamp(1.8rem, 8vw, 2.7rem); }
+  .timeline-item h2 { font-size: clamp(1.55rem, 7vw, 2.15rem); }
   .timeline-item p { font-size: 16px; }
   .contact-hero { padding: 30px 0 42px; }
   .contact-layout { padding: 30px 22px; border-radius: 22px; }
@@ -799,7 +806,8 @@ html, body { max-width: 100%; overflow-x: clip; }
   .social-link { min-height: 144px; padding: 24px; }
   .app-showcase { padding: 72px 0 66px; }
   .app-showcase-head { padding-bottom: 34px; }
-  .app-showcase-head h2 { font-size: clamp(1.9rem, 9vw, 2.65rem); }
+  .app-showcase-head h2,
+  .video-showcase-head h2 { font-size: clamp(1.65rem, 7.5vw, 2.2rem); }
   .product-story { padding: 48px 0; gap: 28px; }
   .product-identity img { width: 50px; height: 50px; flex-basis: 50px; border-radius: 13px; }
   .product-copy > p { margin-top: 20px; font-size: 14px; }
@@ -828,7 +836,12 @@ html, body { max-width: 100%; overflow-x: clip; }
 @media (max-width: 420px) {
   .container, .nav-shell { width: min(calc(100% - 22px), var(--max)); }
   .nav-links { right: 11px; left: 11px; }
-  h1 { font-size: clamp(2.25rem, 11.5vw, 3.1rem); }
+  h1,
+  .hero h1,
+  .page-hero h1,
+  .projects-hero h1,
+  .contact-layout h1 { font-size: clamp(2rem, 9.3vw, 2.55rem); }
+  h2 { font-size: clamp(1.55rem, 7.4vw, 2.05rem); }
   .hero-note { font-size: 11px; }
   .portrait-frame { border-radius: 22px; }
   .signal-card, .skill-card, .project-card { padding: 22px; }
