@@ -40,6 +40,23 @@ document.querySelectorAll('[data-app-link][aria-disabled="true"]').forEach((link
   link.addEventListener('click', (event) => event.preventDefault());
 });
 
+document.querySelectorAll('[data-film]').forEach((frame) => {
+  const video = frame.querySelector('video');
+  const playButton = frame.querySelector('[data-film-play]');
+  if (!video || !playButton) return;
+
+  const syncPlayButton = () => {
+    playButton.hidden = !video.paused && !video.ended;
+  };
+  playButton.addEventListener('click', () => {
+    video.play().catch(() => {});
+  });
+  ['play', 'pause', 'ended'].forEach((eventName) => {
+    video.addEventListener(eventName, syncPlayButton);
+  });
+  syncPlayButton();
+});
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
 const reveals = [...document.querySelectorAll('.reveal')];
