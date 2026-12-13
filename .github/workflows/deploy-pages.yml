@@ -3,7 +3,7 @@ name: Deploy Portfolio to GitHub Pages
 on:
   push:
     branches:
-      - main
+      - codex/khay-color-journal
   workflow_dispatch:
 
 permissions:
