@@ -119,3 +119,40 @@ if (player?.showModal) {
     film.load();
   });
 }
+
+const chapters = [...document.querySelectorAll('.years a')];
+if (chapters.length) {
+  const showChapter = () => {
+    const selected = chapters.find(link => link.hash === location.hash) || chapters[2];
+    chapters.forEach(link => {
+      const active = link === selected;
+      if (active) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+      document.querySelector(link.hash).hidden = !active;
+    });
+  };
+  chapters.forEach(link => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+    showChapter();
+  }));
+  window.addEventListener('popstate', showChapter);
+  showChapter();
+}
+
+// Keep one illustration in view on wide screens.
+const examples = document.querySelectorAll('.example');
+examples.forEach(example => {
+  example.querySelector('summary').addEventListener('click', event => {
+    if (example.open && matchMedia('(min-width: 851px)').matches) event.preventDefault();
+    else examples.forEach(other => {
+      if (other !== example) other.open = false;
+    });
+  });
+});
+if (examples.length) {
+  matchMedia('(min-width: 851px)').addEventListener('change', event => {
+    if (event.matches && !document.querySelector('.example[open]')) examples[0].open = true;
+  });
+}
