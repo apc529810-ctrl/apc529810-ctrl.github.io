@@ -56,3 +56,66 @@ document.querySelectorAll('[data-film]').forEach((frame) => {
   });
   syncPlayButton();
 });
+
+// Keep a visitor's motion preference across the six pages.
+const motionButton = document.querySelector('.motion-switch');
+const systemMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let motionChoice;
+try {
+  motionChoice = localStorage.getItem('kh-motion');
+} catch { /* Storage is optional. */ }
+
+function applyMotion() {
+  const enabled = !systemMotion.matches && motionChoice !== 'off';
+  document.documentElement.classList.toggle('still', !enabled);
+  motionButton.hidden = systemMotion.matches;
+  motionButton.setAttribute('aria-pressed', String(enabled));
+  motionButton.title = enabled ? 'Pause animations' : 'Enable animations';
+}
+
+motionButton.addEventListener('click', () => {
+  motionChoice = motionChoice === 'off' ? 'on' : 'off';
+  applyMotion();
+  try {
+    localStorage.setItem('kh-motion', motionChoice);
+  } catch { /* Continue with this page only. */ }
+});
+systemMotion.addEventListener('change', applyMotion);
+applyMotion();
+
+// Animate on entry only. Content stays visible without JavaScript.
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('arrived');
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -4% 0px' });
+  document.querySelectorAll('.reveal, .work-heading, .showcase article').forEach(node => observer.observe(node));
+}
+
+const player = document.querySelector('#player');
+if (player?.showModal) {
+  const film = player.querySelector('video');
+  document.querySelectorAll('.demo').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const name = button.closest('article').querySelector('h3').textContent;
+      player.querySelector('strong').textContent = name;
+      film.setAttribute('aria-label', name + ' demo');
+      film.src = button.dataset.filmSrc;
+      player.showModal();
+      film.play().catch(() => { /* Native controls remain available. */ });
+    });
+  });
+  player.querySelector('button').addEventListener('click', () => player.close());
+  player.addEventListener('click', event => {
+    if (event.target === player) player.close();
+  });
+  player.addEventListener('close', () => {
+    film.pause();
+    film.removeAttribute('src');
+    film.load();
+  });
+}

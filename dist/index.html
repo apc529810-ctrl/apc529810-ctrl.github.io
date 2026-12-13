@@ -7,14 +7,17 @@
   <meta name="theme-color" content="#faf7f1">
   <title>Khay Hleng — Aspiring Forward-Deployed Engineer</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=studio1">
+  <link rel="stylesheet" href="assets/styles.css?v=motion1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav-shell" aria-label="Primary navigation">
       <a class="brand" href="index.html" aria-label="Khay Hleng home"><img src="assets/favicon.svg" alt="" width="45" height="40"><span>Khay Hleng</span></a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation"><span class="menu-lines"></span></button>
+      <button class="motion-switch" type="button" aria-label="Animations" aria-pressed="true" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>
+        </button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation"><span class="menu-lines"></span></button>
       <div class="nav-links" id="site-navigation">
         <a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="journey.html">Journey</a><a href="projects.html">Projects</a><a class="nav-contact" href="contact.html">Let’s talk ↗</a>
       </div>
@@ -25,9 +28,9 @@
     <section class="intro container">
       <div class="bio">
         <p class="salute">Hello, I’m</p>
-        <h1>Khay <em>Hleng.</em></h1>
+        <h1>Khay <em>Hleng.<svg aria-hidden="true" viewBox="0 0 270 22"><path pathLength="1" d="M5 18Q108 -4 264 7Q169 5 88 18"/></svg></em></h1>
         <p class="role">AI builder <i>&amp;</i> content creator</p>
-        <p class="summary">I build AI tools for language learning and journaling, and share what I learn through simple videos in Burmese.</p>
+        <p class="summary">I build apps that help people learn languages and keep a journal. I also explain AI in Burmese videos.</p>
         <div class="actions">
           <a href="#work">View my work <span aria-hidden="true">↓</span></a>
           <a href="about.html">About me <span aria-hidden="true">↗</span></a>
@@ -50,7 +53,7 @@
           <linearGradient id="rose" x2=".7" y2="1"><stop stop-color="#e9cabe"/><stop offset="1" stop-color="#c78070"/></linearGradient>
         </defs>
         <circle cx="253" cy="265" r="214" fill="url(#rose)"/>
-        <ellipse cx="251" cy="269" rx="242" ry="186" transform="rotate(-42 251 269)" stroke="#a85848" stroke-width=".85" fill="none"/>
+        <ellipse pathLength="1" cx="251" cy="269" rx="242" ry="186" transform="rotate(-42 251 269)" stroke="#a85848" stroke-width=".85" fill="none"/>
         <g clip-path="url(#bust)">
           <image href="assets/khay-hleng-portrait.jpg" width="506.5" height="900" transform="translate(-72 -280) scale(1.31)" clip-path="url(#outline)" style="filter:grayscale(1) contrast(1.12) brightness(1.18)"/>
         </g>
@@ -60,7 +63,7 @@
           <use href="#spark" transform="translate(453 154) scale(.68)"/>
           <g transform="translate(407 412) rotate(12)">
             <circle r="65" stroke="var(--paper)" stroke-width="5"/>
-            <text fill="var(--paper)" font-family="Arial,sans-serif" font-weight="600" font-size="10" letter-spacing="1.8"><textPath href="#ring" textLength="300">BUILDING • LEARNING • SHARING • </textPath></text>
+            <text class="seal" fill="var(--paper)" font-family="Arial,sans-serif" font-weight="600" font-size="10" letter-spacing="1.8"><textPath href="#ring" textLength="300">BUILDING • LEARNING • SHARING • </textPath></text>
             <path stroke="var(--paper)" stroke-width="3.8" d="M0-28V28M-28 0H28M-20-20L20 20M-20 20L20-20" />
           </g>
         </g>
@@ -69,23 +72,33 @@
     <section id="work" class="container">
       <div class="work-heading"><h2>Selected <em>work</em></h2><a href="projects.html">All projects ↗</a></div>
       <div class="showcase">
-        <a href="projects.html#linguaflow-2">
+        <article>
+          <a href="projects.html#linguaflow-2">
           <img src="assets/apps/linguaflow-logo.svg" alt="">
           <h3>LinguaFlow 2</h3><p>Learn a language as you read.</p>
           <img class="screen" src="assets/apps/linguaflow-intro-poster.jpg" alt="LinguaFlow 2 demo">
         </a>
-        <a href="projects.html#journal-voice">
+          <button hidden class="demo" data-film-src="assets/apps/linguaflow-intro.mp4" aria-label="Watch LinguaFlow 2 demo" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch demo · 10s</button>
+        </article>
+        <article>
+          <a href="projects.html#journal-voice">
           <img src="assets/apps/journal-voice-icon.png" alt="">
           <h3>Journal Voice</h3><p>Turn spoken Burmese into journal entries.</p>
           <img class="screen" src="assets/apps/journal-voice-intro-poster.jpg" alt="Journal Voice demo">
         </a>
+          <button hidden class="demo" data-film-src="assets/apps/journal-voice-intro.mp4" aria-label="Watch Journal Voice demo" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch demo · 15s</button>
+        </article>
       </div>
     </section>
+    <dialog id="player" aria-labelledby="film-title">
+      <div><strong id="film-title"></strong><button autofocus aria-label="Close demo">×</button></div>
+      <video controls playsinline></video>
+    </dialog>
   </main>
 
   <footer class="site-footer">
     <div class="container"><div class="footer-main"><h3>Khay Hleng</h3><div class="footer-links"><a href="about.html">About</a><a href="skills.html">Skills</a><a href="journey.html">Journey</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></div></div><div class="footer-meta"><span>© <span data-year></span> Khay Hleng</span><span>Aspiring Forward-Deployed Engineer</span></div></div>
   </footer>
-  <script src="assets/site.js?v=studio1"></script>
+  <script src="assets/site.js?v=motion1"></script>
 </body>
 </html>
